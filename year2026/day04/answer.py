@@ -38,3 +38,4 @@ for line in lines:
     ans1 += solve_line(line)
 
 print(f'Puzzle 1: {ans1}')
+print(f"Puzzle 2: {solve_line(''.join(lines))}")
