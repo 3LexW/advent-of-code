@@ -49,3 +49,55 @@ while len(stack) > 0:
                 stack.add((press_no(number, int(button)), step + 1))
 
 print(f"Puzzle 1: {sum(ans1)}")
+
+ans2 = set()
+visited = set()
+stack = set()
+stack.add(0)
+
+def puz2_press_no(current: int, digit: int) -> int:
+    val = int(f'{current}{digit}')
+    return val if val <= 9999 else current
+
+def puz2_press_times(current: int, digit: int) -> int:
+    val = current * digit
+    return val if val <= 9999 else current
+
+def puz2_press_divide(current: int, digit: int) -> int:
+    val = current // digit
+    return val if val <= 9999 else current
+
+def puz2_press_replace(current: int, replace_from: int, replace_to: int) -> int:
+    val = int(str(current).replace(str(replace_from), str(replace_to)))
+    return val if val <= 9999 else current
+
+def puz2_press_oct(current: int) -> int:
+    val = int(oct(current).split('o')[-1])
+    return val if val <= 9999 else current
+
+def puz2_press_bksp(current: int) -> int:
+    val = current // 10
+    return val if val <= 9999 else current
+
+while len(stack) > 0:
+    number = stack.pop()
+    ans2.add(number)
+
+    if number not in visited:
+        visited.add(number)
+        for button in buttons:
+            if button == 'bksp':
+                stack.add(puz2_press_bksp(number))
+            elif button == 'oct':
+                stack.add(puz2_press_oct(number))
+            elif '->' in button:
+                replace_from, replace_to = button.split('->')
+                stack.add(puz2_press_replace(number, int(replace_from), int(replace_to)))
+            elif '/' in button:
+                stack.add(puz2_press_divide(number, int(button.replace('/', ''))))
+            elif '*' in button:
+                stack.add(puz2_press_times(number, int(button.replace('*', ''))))
+            else:
+                stack.add(puz2_press_no(number, int(button)))
+
+print(f"Puzzle 2: {sum(ans2)}")
